@@ -12,7 +12,7 @@ func TestCORSMiddlewareAllowsCredentialedLocalhostPreflight(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 
 	router := gin.New()
-	RegisterRoutes(router, NewHandler(nil, nil))
+	RegisterRoutes(router, NewHandler(nil, nil, nil))
 
 	req := httptest.NewRequest(http.MethodOptions, "/auth/me", nil)
 	req.Header.Set("Origin", "http://localhost:3000")

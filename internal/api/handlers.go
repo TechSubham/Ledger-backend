@@ -14,17 +14,19 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/subham/ai-ledger/internal/ledger"
+	"github.com/subham/ai-ledger/internal/assistant"
 )
 
 // Handler bundles the dependencies HTTP handlers need.
 type Handler struct {
-	store *ledger.Store
-	db    *sql.DB
+	store     *ledger.Store
+	db        *sql.DB
+	assistant *assistant.Assistant  // add this
 }
 
 // NewHandler wires up a Handler with its dependencies.
-func NewHandler(store *ledger.Store, db *sql.DB) *Handler {
-	return &Handler{store: store, db: db}
+func NewHandler(store *ledger.Store, db *sql.DB, a *assistant.Assistant) *Handler {
+	return &Handler{store: store, db: db, assistant: a}  // add the param
 }
 
 // RegisterRoutes attaches all ledger endpoints to the given router.
@@ -58,6 +60,7 @@ func RegisterRoutes(r *gin.Engine, h *Handler) {
 	}
 
 	protected.GET("/reconcile", h.Reconcile)
+	protected.POST("/assistant/query", h.AssistantQuery) 
 }
 
 // HealthCheck confirms the server and DB connection are alive.
